@@ -73,6 +73,12 @@ Buenas prácticas de arquitectura
 ## Notes
 This repository is actively being improved as part of my learning journey.
 
+## Seguridad y alcance
+
+Esta aplicación está preparada para ejecutarse localmente. El backend escucha en `127.0.0.1` por defecto y los archivos `.env` no se versionan.
+
+La API todavía no tiene autenticación. No expongas el backend a una red pública ni uses datos reales hasta añadir inicio de sesión y permisos. CORS y el límite de solicitudes son defensas adicionales, no sustituyen la autenticación.
+
 ## Author
 Rode – Full-Stack Developer in training
 

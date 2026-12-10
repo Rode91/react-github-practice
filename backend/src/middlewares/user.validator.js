@@ -10,7 +10,10 @@ const validateRequest = (req, res, next) => {
   if (!errors.isEmpty()) {
     return res.status(400).json({
       message: 'Validation error',
-      errors: errors.array(),
+      errors: errors.array().map(({ path, msg }) => ({
+        field: path,
+        message: msg,
+      })),
     });
   }
 
@@ -33,6 +36,8 @@ const validateCreateUser = [
     .withMessage('Email is required')
     .isEmail()
     .withMessage('Email is invalid')
+    .isLength({ max: 254 })
+    .withMessage('Email must not exceed 254 characters')
     .normalizeEmail(),
 
   validateRequest,
@@ -54,6 +59,8 @@ const validateUpdateUser = [
     .withMessage('Email is required')
     .isEmail()
     .withMessage('Email is invalid')
+    .isLength({ max: 254 })
+    .withMessage('Email must not exceed 254 characters')
     .normalizeEmail(),
 
   validateRequest,
